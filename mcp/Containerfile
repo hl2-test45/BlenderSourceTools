@@ -1,0 +1,11 @@
+FROM docker.io/library/alpine:3.22 AS relay
+RUN apk add --no-cache socat
+USER 65534:65534
+ENTRYPOINT ["socat", "TCP-LISTEN:9876,fork,reuseaddr", "TCP:192.168.127.254:9876"]
+
+FROM docker.io/library/python:3.13-slim AS mcp
+RUN pip install --no-cache-dir mcp-for-blender==2.7.0
+ENV BLENDER_HOST=10.89.77.2 BLENDER_PORT=9876 HOME=/home/mcp
+ENV DISABLE_TELEMETRY=true BLENDERMCP_NO_UPDATE_CHECK=1 BLENDER_MCP_SAFE_MODE=1
+USER 65534:65534
+ENTRYPOINT ["mcp-for-blender"]

@@ -49,6 +49,28 @@
             "problemMatcher": []
         },
         {
+            "label": "Blender MCP: Start containers",
+            "type": "shell",
+            "command": "powershell.exe",
+            "args": [
+                "-ExecutionPolicy", "Bypass",
+                "-File", "${workspaceFolder}/scripts/blender_mcp.ps1",
+                "start"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "Blender MCP: Stop containers",
+            "type": "shell",
+            "command": "powershell.exe",
+            "args": [
+                "-ExecutionPolicy", "Bypass",
+                "-File", "${workspaceFolder}/scripts/blender_mcp.ps1",
+                "stop"
+            ],
+            "problemMatcher": []
+        },
+        {
             // Used as the preLaunchTask of "Blender: Launch & Attach". It stays
             // running for as long as Blender does, so it is declared as a
             // background task: VS Code stops waiting and attaches the debugger

@@ -3,3 +3,4 @@ __pycache__
 TestResults
 *.zip
 io_scene_valvesource/dev_defaults.json
+*.exe

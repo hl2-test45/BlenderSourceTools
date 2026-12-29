@@ -149,6 +149,7 @@ scripts/
   blender_debug_listen.py  runs inside Blender: opens the debug port, loads the add-on
                            from this repository
   blender_paths.ps1        shared helper that locates an installed Blender
+  blender_mcp.ps1          starts / stops the Podman containers used by the Blender MCP server
 .vscode/
   launch.json              VS Code debug configurations (gitignored, see above)
   tasks.json               sync / build / debug tasks (gitignored)
